@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import PlatformIntro from "@/components/PlatformIntro";
 
 /* ------------------------------------------------------------------ *
  * ProductDemo — the shipped flow, played like a screen recording.
@@ -17,12 +18,16 @@ export type Frame = {
   hit?: { x: number; y: number; w: number; h: number; kind: Kind };
   /** Clicking opens the fake menu dropdown, and an option is picked from it. */
   dropdown?: boolean;
+  /** The screen's image — defaults to the frame's number in `dir` (01.webp, 02.webp…). */
+  src?: string;
+  /** A live layer drawn over the image, for a screen that isn't a screenshot. */
+  layer?: ReactNode;
 };
 
 const DIR = "/work/self-serve-go-live/demo";
 
 // One entry per screen, in flow order (01.webp … 22.webp). Boxes measured from the screens.
-const FRAMES: Frame[] = [
+const SHOTS: Frame[] = [
   { dwell: 900, hit: { x: 1.9, y: 35.4, w: 47, h: 11.2, kind: "card" } }, //  1 Platforms → Zomato
   { dwell: 900, hit: { x: 87.3, y: 10.7, w: 10.6, h: 4.7, kind: "button" } }, //  2 → Create Request
   { dwell: 700, hit: { x: 29, y: 43.3, w: 11, h: 4.5, kind: "input" } }, //  3 → Platform ID field
@@ -47,6 +52,15 @@ const FRAMES: Frame[] = [
   { dwell: 2600 }, // 22 Every store live
 ];
 
+// The platform intro popup opens between the Platforms page and the platform's page.
+const FRAMES: Frame[] = SHOTS.map((f, n) => ({ ...f, src: `${DIR}/${String(n + 1).padStart(2, "0")}.webp` }));
+FRAMES.splice(1, 0, {
+  dwell: 2400,
+  hit: { x: 75.9, y: 73.8, w: 7.1, h: 4.4, kind: "button" }, // → Get started
+  src: `${DIR}/01.webp`,
+  layer: <PlatformIntro still />,
+});
+
 /** The fake menu dropdown on screen 5 — styled after Atlas's own select. */
 const MENUS = ["Lunch Menu", "Breakfast Menu", "Snacks Menu", "Special Menu"];
 const OPTION_H = 4.2; // % of the screen's height per option
@@ -64,11 +78,11 @@ export type Chapter = { from: number; label: string };
 
 const CHAPTERS: Chapter[] = [
   { from: 0, label: "Pick the platform" },
-  { from: 2, label: "Add store details" },
-  { from: 4, label: "Assign menus" },
-  { from: 6, label: "Fix menu issues" },
-  { from: 14, label: "Submit the request" },
-  { from: 16, label: "Track every store to live" },
+  { from: 3, label: "Add store details" },
+  { from: 5, label: "Assign menus" },
+  { from: 7, label: "Fix menu issues" },
+  { from: 15, label: "Submit the request" },
+  { from: 17, label: "Track every store to live" },
 ];
 
 const MOVE = 750; // cursor glide
@@ -181,16 +195,17 @@ export default function ProductDemo({
     <div ref={box}>
       {/* the "screen" */}
       <div className="relative overflow-hidden rounded-[12px] border border-line bg-white" style={{ aspectRatio: aspect, containerType: "inline-size" }}>
-        {frames.map((_, n) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={n}
-            src={`${dir}/${String(n + 1).padStart(2, "0")}.webp`}
-            alt={n === i ? `Atlas — ${chapters[chapter].label}` : ""}
-            loading={n < 3 ? "eager" : "lazy"}
-            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
-            style={{ opacity: n === i ? 1 : 0 }}
-          />
+        {frames.map((f, n) => (
+          <div key={n} className="absolute inset-0 transition-opacity duration-300" style={{ opacity: n === i ? 1 : 0 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={f.src ?? `${dir}/${String(n + 1).padStart(2, "0")}.webp`}
+              alt={n === i ? `Atlas — ${chapters[chapter].label}` : ""}
+              loading={n < 3 ? "eager" : "lazy"}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            {f.layer}
+          </div>
         ))}
 
         {/* hover / pressed state on the element under the cursor */}

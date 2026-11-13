@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import ZoomImage from "@/components/ZoomImage";
+import PlatformIntro from "@/components/PlatformIntro";
 
 /* ------------------------------------------------------------------ *
  * The shipped flow, explained — the same screens as the demo, laid out
@@ -9,7 +10,8 @@ import ZoomImage from "@/components/ZoomImage";
 
 const DIR = "/work/self-serve-go-live/demo";
 
-type Screen = { n: number; alt: string; notes: string[] };
+/** `intro` draws the platform intro popup (a live layer, not a screenshot). */
+type Screen = { n: number; alt: string; notes: string[]; intro?: boolean };
 type Step = { title: string; screens: Screen[] };
 
 const STEPS: Step[] = [
@@ -22,11 +24,20 @@ const STEPS: Step[] = [
         notes: ["Starts where brand managers already manage delivery platforms — nothing new to find."],
       },
       {
+        n: 0,
+        intro: true,
+        alt: "Platform intro popup: the steps, what to fill in and where to find it, a video and the help doc",
+        notes: [
+          "Clicking a platform first shows what's ahead: 3 steps, about 5 minutes.",
+          "The two fields to fill in link to where to find them, with a short video and the help doc.",
+        ],
+      },
+      {
         n: 2,
         alt: "Request to go live on Zomato, with stores live and failed requests",
         notes: [
           "One page per platform: stores live, failed requests, and every store's status in a single table.",
-          "Create Request starts the flow from here.",
+          "Create Request starts the flow. “Need help? View help doc” sits beside it, and on every step after.",
         ],
       },
     ],
@@ -159,15 +170,21 @@ export default function ProductExplainer() {
             </h3>
             <div className={`mt-6 grid gap-x-6 gap-y-10 md:grid-cols-2 ${s.screens.length === 3 ? "lg:grid-cols-3" : ""}`}>
               {s.screens.map((sc, k) => (
-                <Reveal key={sc.n} delay={k * 120}>
+                <Reveal key={`${sc.n}-${k}`} delay={k * 120}>
                   <figure>
                     <div className="overflow-hidden rounded-[8px] border border-black/10 bg-white" style={{ boxShadow: SHADOW, aspectRatio: "1600 / 1040" }}>
-                      <ZoomImage
-                        fit
-                        src={`${DIR}/${String(sc.n).padStart(2, "0")}.webp`}
-                        alt={sc.alt}
-                        className="h-full w-full cursor-zoom-in object-cover object-top"
-                      />
+                      {sc.intro ? (
+                        <div className="relative h-full w-full">
+                          <PlatformIntro still />
+                        </div>
+                      ) : (
+                        <ZoomImage
+                          fit
+                          src={`${DIR}/${String(sc.n).padStart(2, "0")}.webp`}
+                          alt={sc.alt}
+                          className="h-full w-full cursor-zoom-in object-cover object-top"
+                        />
+                      )}
                     </div>
                     <figcaption>
                       <Arrow />

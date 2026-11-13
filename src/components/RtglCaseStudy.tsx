@@ -8,11 +8,13 @@ import JtbdBoard from "@/components/JtbdBoard";
 import HmwBoard from "@/components/HmwBoard";
 import PageNav from "@/components/PageNav";
 import ScreenGallery, { type GalleryScreen } from "@/components/ScreenGallery";
+import PlatformIntro from "@/components/PlatformIntro";
 import StudyViews from "@/components/StudyViews";
 import StrategyRoadmap from "@/components/StrategyRoadmap";
 import ProductDemo from "@/components/ProductDemo";
 import ProductExplainer from "@/components/ProductExplainer";
 import DemoViews from "@/components/DemoViews";
+import BeforeAfter, { type Version } from "@/components/BeforeAfter";
 import LottieClip from "@/components/LottieClip";
 import PlatformLogo from "@/components/PlatformLogo";
 import RtglProcessMap from "@/components/RtglProcessMap";
@@ -83,6 +85,64 @@ const OTHER_SCREENS: GalleryScreen[] = [
     kind: "state",
     title: "Preview before publishing",
     text: "Look-alike menus open in a new tab as the platform will show them, so the right one gets picked.",
+  },
+];
+
+/** Earlier versions vs what shipped (public/work/self-serve-go-live/compare/), in flow order. */
+const C = `${A}/compare`;
+const DECISIONS: {
+  title: string;
+  before: Version[];
+  after: string;
+  changed: string;
+  problem: string;
+  solves: string;
+}[] = [
+  {
+    title: "Platforms became a plain entry point",
+    before: [{ label: "Earlier", src: `${C}/before-1.webp` }],
+    after: `${C}/after-1.webp`,
+    changed: "Dropped the per-platform counts and the Automation and Requests Log tabs.",
+    problem: "For a new brand every count read 0 — noise on the first screen — and a separate log pulled tracking away from the platform it belongs to.",
+    solves: "The screen does one job: pick a platform. Status lives one level down, on that platform's page.",
+  },
+  {
+    title: "One status per store, detail one click away",
+    before: [
+      { label: "Version 1", src: `${C}/before-2.webp` },
+      { label: "Version 2", src: `${C}/before-2a.webp` },
+    ],
+    after: `${C}/after-2.webp`,
+    changed: "Removed the per-row step, estimate and Action column; the expected time moved to the page subtitle.",
+    problem: "Across 120 stores the repeated step and estimate made the table hard to scan, and “Track request” competed with the status for the same click.",
+    solves: "A failed store stands out at a glance; the step-by-step detail sits behind View details.",
+  },
+  {
+    title: "Menu issues fixed where menus are assigned",
+    before: [{ label: "Earlier", src: `${C}/before-4.webp` }],
+    after: `${C}/after-4.webp`,
+    changed: "The separate Fix menu issues page became an inline Fix issues link on the menu step.",
+    problem: "The old page sat apart from where menus are chosen, didn’t say what was wrong, and blocked every request until all menus were clean.",
+    solves: "Each issue is fixed in place; errors block the request, warnings don’t.",
+  },
+  {
+    title: "The confirmation sets expectations",
+    before: [{ label: "Earlier", src: `${C}/before-5.webp` }],
+    after: `${C}/after-5.webp`,
+    changed: "“Verification takes a while” became what happens next, how long it takes, the email and where to track it.",
+    problem: "“A while” is exactly what produced the “is it done yet?” tickets.",
+    solves: "Brand managers leave the flow knowing what happens next and where to look.",
+  },
+  {
+    title: "The tracker says where it broke, and what to do",
+    before: [
+      { label: "Version 1", src: `${C}/before-3.webp` },
+      { label: "Version 2", src: `${C}/before-3a.webp` },
+    ],
+    after: `${C}/after-3.webp`,
+    changed: "Added a status summary, split menu publish from store live, and put the failure reason and support link on the failed step.",
+    problem: "With menu publish and activation merged, no one could tell which failed — and they have different owners and different fixes.",
+    solves: "Brand managers see where it broke, why, and the next step, without raising a ticket.",
   },
 ];
 
@@ -458,6 +518,7 @@ export default function RtglCaseStudy({
                 { id: "define", label: "Define" },
                 { id: "develop", label: "Develop" },
                 { id: "final-product", label: "The final product" },
+                { id: "decisions", label: "Design decisions" },
                 { id: "more-screens", label: "More screens" },
                 { id: "deliver", label: "Deliver" },
                 { id: "learnings", label: "What I learned" },
@@ -921,12 +982,54 @@ export default function RtglCaseStudy({
               <DemoViews video={<ProductDemo />} explainer={<ProductExplainer />} />
             </Reveal>
 
+            <Block tag="Design decisions" id="decisions" title="What changed between the first designs and what shipped">
+              <P>Drag across each screen to compare the earlier version with the shipped one.</P>
+            </Block>
+            <div className={`${WIDE} mt-10 space-y-16`}>
+              {DECISIONS.map((d, k) => (
+                <Reveal key={d.title}>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-cta">
+                    {String(k + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-1.5 text-[20px] font-semibold leading-[26px] tracking-[-0.01em] text-text md:text-[22px]">
+                    {d.title}
+                  </h3>
+                  <div className="mt-5">
+                    <BeforeAfter before={d.before} after={d.after} alt={d.title} />
+                  </div>
+                  <div className="mt-5 grid gap-x-8 gap-y-4 md:grid-cols-3">
+                    <div>
+                      <Label>What changed</Label>
+                      <p className="mt-1.5 text-[15px] leading-[23px] text-text">{d.changed}</p>
+                    </div>
+                    <div>
+                      <Label>The problem</Label>
+                      <p className="mt-1.5 text-[15px] leading-[23px] text-text-muted">{d.problem}</p>
+                    </div>
+                    <div>
+                      <Label>What it solves</Label>
+                      <p className="mt-1.5 text-[15px] leading-[23px] text-text-muted">{d.solves}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
             {OTHER_SCREENS.length > 0 && (
               <>
                 <Block tag="More screens" id="more-screens" title="Failures, edge cases and the states in between">
                   <P>The screens the walkthrough doesn&rsquo;t show — each with what it handles.</P>
                 </Block>
                 <Reveal className={`${WIDE} mt-10`}>
+                  <H3>Before you start: what each platform needs</H3>
+                  <p className="mt-1 text-[15px] leading-[23px] text-text-muted">
+                    Clicking a platform opens a short intro: the steps, what to fill in and where to find it, a quick video and the setup guide. Click any platform to try it.
+                  </p>
+                  <div className="mt-5">
+                    <PlatformIntro />
+                  </div>
+                </Reveal>
+                <Reveal className={`${WIDE} mt-14`}>
                   <ScreenGallery screens={OTHER_SCREENS} />
                 </Reveal>
               </>
