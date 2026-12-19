@@ -340,6 +340,7 @@ const allCaseStudies: CaseStudy[] = [
       { label: "beta rating", value: "8.5/10" },
     ],
     cover: "/work/atlas-analytics/cover-2024.webp",
+    cardCover: "/work/atlas-analytics/card-cover.png",
     cardContain: true,
     coverAlt: "Atlas Analytics Home and Revenue Analytics screens",
     // Launched April 2024 (UrbanPiper blog, "upgraded industry-leading analytics module").
@@ -410,7 +411,7 @@ const allCaseStudies: CaseStudy[] = [
     cover: "/work/menu-rules/cover.png",
     // Outside/card thumbnail — the Menu Rules screen in a tablet mockup on a
     // dark ground (same treatment as the self-serve card). Shown whole.
-    cardCover: "/work/menu-rules/tablet-cover.svg",
+    cardCover: "/work/menu-rules/card-cover-menus.png",
     cardContain: true,
     coverAlt: "Menu Rules builder with live preview in Atlas",
     year: "2025",
