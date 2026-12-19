@@ -11,6 +11,9 @@ import CaseStudyGate from "@/components/CaseStudyGate";
 import RtglCaseStudy from "@/components/RtglCaseStudy";
 import DesignSystemCaseStudy from "@/components/DesignSystemCaseStudy";
 import MenuRulesCaseStudy from "@/components/MenuRulesCaseStudy";
+import AnalyticsCaseStudy from "@/components/AnalyticsCaseStudy";
+import DineInCaseStudy from "@/components/DineInCaseStudy";
+import OnboardingCaseStudy from "@/components/OnboardingCaseStudy";
 import { isLocked } from "@/lib/gate";
 
 export function generateStaticParams() {
@@ -87,6 +90,45 @@ export default async function CaseStudyPage({
         teaser={study.lockedTeaser}
       >
         <DesignSystemCaseStudy study={study} next={next} />
+      </CaseStudyGate>
+    );
+  }
+
+  if (study.slug === "atlas-analytics") {
+    return (
+      <CaseStudyGate
+        slug={study.slug}
+        locked={isLocked(study)}
+        title={study.title}
+        teaser={study.lockedTeaser}
+      >
+        <AnalyticsCaseStudy study={study} next={next} />
+      </CaseStudyGate>
+    );
+  }
+
+  if (study.slug === "dine-in-ordering") {
+    return (
+      <CaseStudyGate
+        slug={study.slug}
+        locked={isLocked(study)}
+        title={study.title}
+        teaser={study.lockedTeaser}
+      >
+        <DineInCaseStudy study={study} next={next} />
+      </CaseStudyGate>
+    );
+  }
+
+  if (study.slug === "self-serve-onboarding") {
+    return (
+      <CaseStudyGate
+        slug={study.slug}
+        locked={isLocked(study)}
+        title={study.title}
+        teaser={study.lockedTeaser}
+      >
+        <OnboardingCaseStudy study={study} next={next} />
       </CaseStudyGate>
     );
   }

@@ -11,8 +11,8 @@ import PlatformIntro from "@/components/PlatformIntro";
 const DIR = "/work/self-serve-go-live/demo";
 
 /** `intro` draws the platform intro popup (a live layer, not a screenshot). */
-type Screen = { n: number; alt: string; notes: string[]; intro?: boolean };
-type Step = { title: string; screens: Screen[] };
+export type Screen = { n: number; alt: string; notes: string[]; intro?: boolean };
+export type Step = { title: string; screens: Screen[] };
 
 const STEPS: Step[] = [
   {
@@ -149,7 +149,16 @@ function Note({ notes }: { notes: string[] }) {
   );
 }
 
-export default function ProductExplainer() {
+/** Defaults explain the RTGL flow; pass `steps`, `dir` and `aspect` to explain any other set of screens. */
+export default function ProductExplainer({
+  steps = STEPS,
+  dir = DIR,
+  aspect = "1600 / 1040",
+}: {
+  steps?: Step[];
+  dir?: string;
+  aspect?: string;
+} = {}) {
   return (
     <div
       className="rounded-[14px] border border-line px-4 py-8 md:px-10 md:py-12"
@@ -160,7 +169,7 @@ export default function ProductExplainer() {
       }}
     >
       <div className="space-y-16 md:space-y-20">
-        {STEPS.map((s, si) => (
+        {steps.map((s, si) => (
           <section key={s.title}>
             <h3 className="flex items-center gap-3 text-[20px] font-semibold leading-[26px] tracking-[-0.01em] text-[#1e1e1e] md:text-[24px]">
               <span className="flex size-7 items-center justify-center rounded-full bg-[#1e1e1e] text-[12px] font-semibold tabular-nums text-white">
@@ -172,7 +181,7 @@ export default function ProductExplainer() {
               {s.screens.map((sc, k) => (
                 <Reveal key={`${sc.n}-${k}`} delay={k * 120}>
                   <figure>
-                    <div className="overflow-hidden rounded-[8px] border border-black/10 bg-white" style={{ boxShadow: SHADOW, aspectRatio: "1600 / 1040" }}>
+                    <div className="overflow-hidden rounded-[8px] border border-black/10 bg-white" style={{ boxShadow: SHADOW, aspectRatio: aspect }}>
                       {sc.intro ? (
                         <div className="relative h-full w-full">
                           <PlatformIntro still />
@@ -180,7 +189,7 @@ export default function ProductExplainer() {
                       ) : (
                         <ZoomImage
                           fit
-                          src={`${DIR}/${String(sc.n).padStart(2, "0")}.webp`}
+                          src={`${dir}/${String(sc.n).padStart(2, "0")}.webp`}
                           alt={sc.alt}
                           className="h-full w-full cursor-zoom-in object-cover object-top"
                         />

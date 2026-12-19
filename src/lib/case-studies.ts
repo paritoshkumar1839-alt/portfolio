@@ -110,9 +110,11 @@ export type CaseStudy = {
   isPublic?: boolean;
   // Punchy one-liner shown on the lock screen to entice a password request.
   lockedTeaser?: string;
+  // Not published yet: shown when running locally (npm run dev), hidden on the live site.
+  draft?: boolean;
 };
 
-export const caseStudies: CaseStudy[] = [
+const allCaseStudies: CaseStudy[] = [
   {
     slug: "self-serve-go-live",
     title: "Self-Serve Store Go-Live",
@@ -320,9 +322,76 @@ export const caseStudies: CaseStudy[] = [
     gallery: [],
     outcome:
       "Go-live moved from a task our onboarding team ran by hand to one brands run themselves — with menu problems caught before submitting, and every step visible in the product.",
+    nextSlug: "atlas-analytics",
+  },
+  {
+    slug: "atlas-analytics",
+    title: "Atlas Analytics",
+    headline: "Helping restaurant teams find where revenue leaks, and fix it",
+    tagline:
+      "Restaurant managers ran their business from scattered platform data and Excel sheets. I led the design of Atlas Analytics: 50+ metrics that show where revenue is leaking (lost orders, slow kitchens, items and outlets going offline) and what to fix, each easy to find, read and compare.",
+    tags: ["B2B SaaS", "Data Visualisation"],
+    domain: "B2B SaaS · UrbanPiper",
+    lockedTeaser:
+      "The analytics suite that turned UrbanPiper's order data into numbers a restaurant manager can act on.",
+    metrics: [
+      { label: "adoption", value: "98%" },
+      { label: "weekly active users", value: "5,000+" },
+      { label: "beta rating", value: "8.5/10" },
+    ],
+    cover: "/work/atlas-analytics/cover-2024.webp",
+    cardContain: true,
+    coverAlt: "Atlas Analytics Home and Revenue Analytics screens",
+    // Launched April 2024 (UrbanPiper blog, "upgraded industry-leading analytics module").
+    year: "2024",
+    role: "Product Designer — owned end to end",
+    team: "Me, a design intern, the design manager, the engineering head, 3–4 frontend engineers and the backend team",
+    timeline: "2024, in phases (v1 in 12 weeks)",
+    tools: ["Figma"],
+    overview:
+      "UrbanPiper runs restaurants' POS, delivery-platform integrations, orders and kitchen screens — a hub of data that managers couldn't yet use.",
+    problem:
+      "Managers tracked sales and orders across platforms and locations in Excel sheets that never gave them the full picture.",
+    process: [],
+    gallery: [],
+    outcome:
+      "An analytics section inside Atlas that managers adopted almost universally — 98% adoption, 5,000+ weekly active users and an 8.5/10 beta rating.",
     nextSlug: "menu-rules",
   },
-
+  {
+    slug: "self-serve-onboarding",
+    draft: true,
+    title: "Self-Serve Onboarding",
+    headline: "Self-serve onboarding, from 22 days to 12",
+    tagline:
+      "Getting a restaurant from a signed deal to live on UrbanPiper took about 22 days of hand-offs, and 14% gave up before going live. We turned onboarding into a guided, self-serve setup — time to value fell to 12 days and that churn halved.",
+    tags: ["B2B SaaS", "0 → 1 Flow"],
+    domain: "B2B SaaS · UrbanPiper",
+    lockedTeaser:
+      "The guided setup that takes a restaurant from signed deal to live on UrbanPiper — without an onboarding manager doing it for them.",
+    metrics: [
+      { label: "time to value (was 22 days)", value: "12 days" },
+      { label: "churn before go-live (was 14%)", value: "~7%" },
+      { label: "countries onboarding this way", value: "10+" },
+    ],
+    cover: "/work/self-serve-onboarding/cover.png",
+    cardContain: true,
+    coverAlt: "UrbanPiper setup guide: the next step on top and every setup step below it",
+    // Self-serve launch Sep 2024; results tracked Sep–Nov 2024 (PM deck).
+    year: "2024",
+    role: "Product Designer",
+    team: "2 product designers (me and Priyanka), a design lead and the PM",
+    tools: ["Figma", "FigJam"],
+    overview:
+      "UrbanPiper lets 40K+ restaurants run online orders, menus and storefronts across delivery platforms. Onboarding is everything between a signed deal and a restaurant going live.",
+    problem:
+      "Onboarding took about 22 days of manual hand-offs, scattered steps and support tickets — and 14% of restaurants churned before they ever went live.",
+    process: [],
+    gallery: [],
+    outcome:
+      "A guided, self-serve setup that cut time to value from 22 to 12 days and churn before go-live from 14% to about 7%, now used for SMB and enterprise onboarding in 10+ countries.",
+    nextSlug: "dine-in-ordering",
+  },
   {
     slug: "menu-rules",
     title: "Targeted Menu Overrides",
@@ -601,7 +670,45 @@ export const caseStudies: CaseStudy[] = [
       "Fewer, fixed styles with defined roles; one published component set; and consistent table, drawer, button and input behaviour across the product. Teams assemble screens from the system instead of rebuilding the basics.",
     nextSlug: "self-serve-go-live",
   },
+  {
+    slug: "dine-in-ordering",
+    draft: true,
+    title: "Dine-in Ordering",
+    headline: "Dine-in ordering the whole table can share",
+    tagline:
+      "Groups in busy restaurants spent the meal chasing a waiter, and QR menus let only one person order. I designed a white-label ordering app where the whole table orders, tracks and pays from their own phones — connected to the UrbanPiper POS and the waiter's POS app.",
+    tags: ["Consumer", "Service Design"],
+    domain: "Mobile web + POS · UrbanPiper",
+    lockedTeaser:
+      "QR ordering for a whole table, wired through the POS to the waiter's app.",
+    metrics: [
+      { label: "restaurants live", value: "50+" },
+      { label: "weekly orders", value: "6,000+" },
+      { label: "NPS", value: "8/10" },
+    ],
+    cover: "/work/dine-in-ordering/cover.png",
+    cardContain: true,
+    coverAlt: "The dine-in ordering app: menu, call-waiter sheet and invite-friends card",
+    year: "2024",
+    role: "Product Designer — owned end to end",
+    team: "Me, a design intern, the design manager and engineering",
+    timeline: "8 weeks",
+    tools: ["Figma", "FigJam"],
+    overview:
+      "UrbanPiper runs restaurants' POS, integrations, orders and kitchen screens. Dine-in ordering brings the table itself onto that system.",
+    problem:
+      "In big restaurants, catching a waiter, ordering and tracking service is frustrating — especially for groups — and existing QR menus weren't loved.",
+    process: [],
+    gallery: [],
+    outcome:
+      "Live in 50+ restaurants with 6,000+ orders a week and an NPS of 8/10.",
+    nextSlug: "self-serve-go-live",
+  },
 ];
+
+// Drafts only appear locally, so unfinished studies never reach the live site.
+const showDrafts = process.env.NODE_ENV !== "production";
+export const caseStudies: CaseStudy[] = allCaseStudies.filter((c) => showDrafts || !c.draft);
 
 export function getCaseStudy(slug: string) {
   return caseStudies.find((c) => c.slug === slug);
