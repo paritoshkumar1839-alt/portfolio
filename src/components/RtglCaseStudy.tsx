@@ -49,7 +49,7 @@ const OTHER_SCREENS: GalleryScreen[] = [
     src: `${O}/failed-requests.webp`,
     kind: "error",
     title: "Failed requests, at a glance",
-    text: "Filter to Failed and a banner sums it up — 5 of 120 stores need fixing, the other 116 are already live.",
+    text: "Filter to Failed and a banner sums it up — 5 of 120 stores need fixing, the other 115 are already live.",
   },
   {
     src: `${O}/store-id-not-found.webp`,
