@@ -358,6 +358,39 @@ const allCaseStudies: CaseStudy[] = [
     gallery: [],
     outcome:
       "An analytics section inside Atlas that managers adopted almost universally — 98% adoption, 5,000+ weekly active users and an 8.5/10 beta rating.",
+    nextSlug: "dine-in-ordering",
+  },
+  {
+    slug: "dine-in-ordering",
+    title: "Dine-in Ordering",
+    headline: "Dine-in ordering the whole table can share",
+    tagline:
+      "Groups in busy restaurants spent the meal chasing a waiter, and QR menus let only one person order. I designed a white-label ordering app where the whole table orders, tracks and pays from their own phones — connected to the UrbanPiper POS and the waiter's POS app.",
+    tags: ["Consumer", "Service Design"],
+    domain: "Mobile web + POS · UrbanPiper",
+    lockedTeaser:
+      "QR ordering for a whole table, wired through the POS to the waiter's app.",
+    metrics: [
+      { label: "restaurants live", value: "50+" },
+      { label: "weekly orders", value: "6,000+" },
+      { label: "NPS", value: "8/10" },
+    ],
+    cover: "/work/dine-in-ordering/cover.png",
+    cardCover: "/work/dine-in-ordering/card-cover.png",
+    coverAlt: "The dine-in ordering app: menu, call-waiter sheet and invite-friends card",
+    year: "2024",
+    role: "Product Designer — owned end to end",
+    team: "Me, a design intern, the design manager and engineering",
+    timeline: "8 weeks",
+    tools: ["Figma", "FigJam"],
+    overview:
+      "UrbanPiper runs restaurants' POS, integrations, orders and kitchen screens. Dine-in ordering brings the table itself onto that system.",
+    problem:
+      "In big restaurants, catching a waiter, ordering and tracking service is frustrating — especially for groups — and existing QR menus weren't loved.",
+    process: [],
+    gallery: [],
+    outcome:
+      "Live in 50+ restaurants with 6,000+ orders a week and an NPS of 8/10.",
     nextSlug: "menu-rules",
   },
   {
@@ -392,7 +425,7 @@ const allCaseStudies: CaseStudy[] = [
     gallery: [],
     outcome:
       "A guided, self-serve setup that cut time to value from 22 to 12 days and churn before go-live from 14% to about 7%, now used for SMB and enterprise onboarding in 10+ countries.",
-    nextSlug: "dine-in-ordering",
+    nextSlug: "menu-rules",
   },
   {
     slug: "menu-rules",
@@ -670,39 +703,6 @@ const allCaseStudies: CaseStudy[] = [
     gallery: [],
     outcome:
       "Fewer, fixed styles with defined roles; one published component set; and consistent table, drawer, button and input behaviour across the product. Teams assemble screens from the system instead of rebuilding the basics.",
-    nextSlug: "dine-in-ordering",
-  },
-  {
-    slug: "dine-in-ordering",
-    title: "Dine-in Ordering",
-    headline: "Dine-in ordering the whole table can share",
-    tagline:
-      "Groups in busy restaurants spent the meal chasing a waiter, and QR menus let only one person order. I designed a white-label ordering app where the whole table orders, tracks and pays from their own phones — connected to the UrbanPiper POS and the waiter's POS app.",
-    tags: ["Consumer", "Service Design"],
-    domain: "Mobile web + POS · UrbanPiper",
-    lockedTeaser:
-      "QR ordering for a whole table, wired through the POS to the waiter's app.",
-    metrics: [
-      { label: "restaurants live", value: "50+" },
-      { label: "weekly orders", value: "6,000+" },
-      { label: "NPS", value: "8/10" },
-    ],
-    cover: "/work/dine-in-ordering/cover.png",
-    cardCover: "/work/dine-in-ordering/card-cover.png",
-    coverAlt: "The dine-in ordering app: menu, call-waiter sheet and invite-friends card",
-    year: "2024",
-    role: "Product Designer — owned end to end",
-    team: "Me, a design intern, the design manager and engineering",
-    timeline: "8 weeks",
-    tools: ["Figma", "FigJam"],
-    overview:
-      "UrbanPiper runs restaurants' POS, integrations, orders and kitchen screens. Dine-in ordering brings the table itself onto that system.",
-    problem:
-      "In big restaurants, catching a waiter, ordering and tracking service is frustrating — especially for groups — and existing QR menus weren't loved.",
-    process: [],
-    gallery: [],
-    outcome:
-      "Live in 50+ restaurants with 6,000+ orders a week and an NPS of 8/10.",
     nextSlug: "self-serve-go-live",
   },
 ];
