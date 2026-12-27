@@ -32,7 +32,8 @@ const V = `${A}/v2`;
 const METRICS = [
   { value: "~8 hrs", label: "from request to store live — down from ~3 days" },
   { value: "650+", label: "stores taken live in the first month (brand × location)" },
-  { value: "100%", label: "of those requests raised by brand managers themselves — up from ~0%" },
+  { value: "~$56K", label: "estimated ARR from those stores" },
+  { value: "100%", label: "of requests raised by brand managers themselves — up from ~0%" },
 ];
 
 const OUTCOMES = [
@@ -240,7 +241,7 @@ function Phase({ n, title, sub, id }: { n: number; title: string; sub: string; i
 function Metrics() {
   return (
     <>
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
         {METRICS.map((m) => (
           <div key={m.label}>
             <dt className="text-[40px] font-bold leading-none tracking-[-0.03em] text-cta md:text-[48px]">

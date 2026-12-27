@@ -130,6 +130,7 @@ const allCaseStudies: CaseStudy[] = [
     metrics: [
       { label: "stores live in the first month", value: "650+" },
       { label: "request to live (was ~3 days)", value: "~8 hrs" },
+      { label: "estimated ARR", value: "~$56K" },
       { label: "of requests raised by brand managers", value: "100%" },
     ],
     cover: "/work/self-serve-go-live/cover.png",
@@ -669,11 +670,10 @@ const allCaseStudies: CaseStudy[] = [
     gallery: [],
     outcome:
       "Fewer, fixed styles with defined roles; one published component set; and consistent table, drawer, button and input behaviour across the product. Teams assemble screens from the system instead of rebuilding the basics.",
-    nextSlug: "self-serve-go-live",
+    nextSlug: "dine-in-ordering",
   },
   {
     slug: "dine-in-ordering",
-    draft: true,
     title: "Dine-in Ordering",
     headline: "Dine-in ordering the whole table can share",
     tagline:
@@ -688,7 +688,7 @@ const allCaseStudies: CaseStudy[] = [
       { label: "NPS", value: "8/10" },
     ],
     cover: "/work/dine-in-ordering/cover.png",
-    cardContain: true,
+    cardCover: "/work/dine-in-ordering/card-cover.png",
     coverAlt: "The dine-in ordering app: menu, call-waiter sheet and invite-friends card",
     year: "2024",
     role: "Product Designer — owned end to end",
