@@ -32,8 +32,6 @@ export default function Home() {
               <br className="hidden sm:block" /> at every scale.
             </>
           }
-          href="/work"
-          hrefLabel="All work"
         />
 
         <div className="mt-14">{featured && <FeaturedWork study={featured} />}</div>

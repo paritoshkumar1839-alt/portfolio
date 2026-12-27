@@ -110,7 +110,7 @@ export default function PasswordGate({
     return (
       <div className="container-page pt-14 pb-24 md:pt-20">
         <Link
-          href="/work"
+          href="/#work"
           className="text-sm text-text-muted underline-hover hover:text-text"
         >
           ← Back to work

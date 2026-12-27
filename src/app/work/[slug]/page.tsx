@@ -148,7 +148,7 @@ export default async function CaseStudyPage({
       {/* Header */}
       <header className="container-page pt-14 pb-12 md:pt-20">
         <Link
-          href="/work"
+          href="/#work"
           className="text-sm text-text-muted underline-hover hover:text-text"
         >
           ← All work

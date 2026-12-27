@@ -464,7 +464,7 @@ export default function RtglCaseStudy({
     <article className="pb-24 lg:pl-52">
       {/* ---------------- HERO ---------------- */}
       <header className={`${COL} pt-14 md:pt-24`}>
-        <Link href="/work" className="text-[14px] text-text-muted underline-hover hover:text-text">
+        <Link href="/#work" className="text-[14px] text-text-muted underline-hover hover:text-text">
           ← All work
         </Link>
         <Label className="mt-10">UrbanPiper · 2026 · B2B web app</Label>
